@@ -128,6 +128,10 @@ triangles_exec: CMakeFiles/triangles_exec.dir/src/main.cpp.o
 triangles_exec: CMakeFiles/triangles_exec.dir/src/triangles.cpp.o
 triangles_exec: CMakeFiles/triangles_exec.dir/build.make
 triangles_exec: CMakeFiles/triangles_exec.dir/compiler_depend.ts
+triangles_exec: /usr/lib/x86_64-linux-gnu/libGLEW.so
+triangles_exec: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
+triangles_exec: /usr/lib/x86_64-linux-gnu/libGLX.so
+triangles_exec: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 triangles_exec: CMakeFiles/triangles_exec.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kramer/repos/Triangles_Intersaction3D/MIPT_Triangles/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable triangles_exec"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/triangles_exec.dir/link.txt --verbose=$(VERBOSE)

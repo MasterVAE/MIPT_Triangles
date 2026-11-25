@@ -7,10 +7,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+
+find_package(OpenGL REQUIRED)
+find_package(GLEW REQUIRED)
+find_package(glfw3 REQUIRED)
+
 add_library(triangles_strict_debug INTERFACE)
 option(ENABLE_STRICT_DEBUG "Enable _GLIBCXX_DEBUG and Adress/UB sanitizers" OFF)
 
 add_library(triangles_compile_flags INTERFACE)
+
+
 
 add_executable(triangles_exec
     src/graphic.cpp
@@ -21,8 +28,11 @@ add_executable(triangles_exec
 target_include_directories(triangles_exec PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-
-
+target_link_libraries(triangles_exec PRIVATE
+    OpenGL::GL
+    GLEW::GLEW
+    glfw
+)
 target_compile_options(triangles_compile_flags INTERFACE
     $<$<CONFIG:DEBUG>:-Wall;>
     $<$<CONFIG:RELEASE:-02>
