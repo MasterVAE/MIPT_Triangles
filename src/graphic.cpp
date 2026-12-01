@@ -113,6 +113,25 @@ void InitOnce(TrianglesData& t_data) {
             appendVertex(line.B, 1.0f, 1.0f, 0.0f);
         }
     }
+
+    // Triangles are generated inside the unit cube [0, 1]^3.
+    constexpr float cubeMin = 0.0f;
+    constexpr float cubeMax = 1.0f;
+    const Point cubeVertices[] = {
+        {cubeMin, cubeMin, cubeMin}, {cubeMax, cubeMin, cubeMin},
+        {cubeMax, cubeMax, cubeMin}, {cubeMin, cubeMax, cubeMin},
+        {cubeMin, cubeMin, cubeMax}, {cubeMax, cubeMin, cubeMax},
+        {cubeMax, cubeMax, cubeMax}, {cubeMin, cubeMax, cubeMax}
+    };
+    constexpr int cubeEdges[][2] = {
+        {0, 1}, {1, 2}, {2, 3}, {3, 0},
+        {4, 5}, {5, 6}, {6, 7}, {7, 4},
+        {0, 4}, {1, 5}, {2, 6}, {3, 7}
+    };
+    for (const auto& edge : cubeEdges) {
+        appendVertex(cubeVertices[edge[0]], 0.0f, 0.8f, 1.0f);
+        appendVertex(cubeVertices[edge[1]], 0.0f, 0.8f, 1.0f);
+    }
     g_lineVertexCount = static_cast<GLsizei>(verts.size() / 6) - g_triangleVertexCount;
 
     glGenVertexArrays(1, &g_vao);
